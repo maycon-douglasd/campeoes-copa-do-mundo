@@ -20,86 +20,50 @@
 
 ---
 
-# 📖 Sobre o projeto
+Aplicação Full Stack para consulta dos campeões da Copa do Mundo FIFA desde 1930, com busca por ano e seleção campeã.
 
-Aplicação Full Stack desenvolvida para consultar todos os campeões da Copa do Mundo FIFA desde 1930.
+O projeto conta com uma interface responsiva em HTML, CSS e JavaScript, integrada a uma API REST desenvolvida com Node.js e Express. Os dados são armazenados em PostgreSQL, utilizando o Supabase como serviço de banco de dados.
 
-O projeto possui uma interface responsiva desenvolvida em HTML, CSS e JavaScript, consumindo uma API REST construída com Node.js e Express.
+## 🚀 Demonstração
 
-Os dados são armazenados em um banco PostgreSQL hospedado no Supabase e a aplicação está publicada utilizando Vercel (Frontend) e Render (Backend).
+- **Frontend:** [https://campeoes-copa-do-mundo.vercel.app](https://campeoes-copa-do-mundo.vercel.app)
+- **API:** [https://campeoes-copa-do-mundo-api.onrender.com/copas](https://campeoes-copa-do-mundo-api.onrender.com/copas)
 
----
+## ✨ Funcionalidades
 
-# 🚀 Demonstração
+- Listagem dos campeões da Copa do Mundo desde 1930
+- Busca por ano da competição
+- Busca por seleção campeã
+- Contador de resultados encontrados
+- Mensagem informativa quando nenhum resultado é encontrado
+- Integração com API REST
+- Interface responsiva para diferentes dispositivos
+- Armazenamento de dados em PostgreSQL
 
-### 🌐 Front-end
+## 🛠 Tecnologias utilizadas
 
-https://campeoes-copa-do-mundo.vercel.app
-
-### ⚡ API
-
-https://campeoes-copa-do-mundo-api.onrender.com/copas
-
----
-
-# 📸 Interface
-
-## 💻 Desktop
-
-<p align="center">
-<img src="copadomundo-front/assets/images/desktop.png" width="90%">
-</p>
-
----
-
-## 📱 Mobile
-
-<p align="center">
-<img src="copadomundo-front/assets/images/mobile.png" width="35%">
-</p>
-
----
-
-# ✨ Funcionalidades
-
-- ✅ Listagem completa dos campeões da Copa do Mundo
-- ✅ Busca por ano
-- ✅ Busca por campeão
-- ✅ Contador de resultados encontrados
-- ✅ Mensagem quando não houver resultados
-- ✅ API REST
-- ✅ Interface responsiva
-- ✅ Banco PostgreSQL
-- ✅ Deploy em produção
-
----
-
-# 🛠 Tecnologias Utilizadas
-
-## Front-end
+**Frontend**
 
 - HTML5
 - CSS3
 - JavaScript (ES6)
 
-## Back-end
+**Backend**
 
 - Node.js
 - Express.js
 
-## Banco de Dados
+**Banco de dados**
 
 - PostgreSQL
 - Supabase
 
-## Deploy
+**Hospedagem e deploy**
 
-- Vercel
-- Render
+- Vercel — Frontend
+- Render — Backend
 
----
-
-# 📂 Estrutura do Projeto
+## 📂 Estrutura do projeto
 
 ```text
 copadomundo
@@ -124,157 +88,98 @@ copadomundo
 └── README.md
 ```
 
----
+## 🔗 Endpoints da API
 
-# 🔗 Endpoints
+| Método | Endpoint             | Descrição                |
+| ------ | -------------------- | ------------------------ |
+| GET    | `/copas`             | Lista todas as Copas     |
+| GET    | `/copas?ano=2002`    | Busca por ano            |
+| GET    | `/copas?time=Brasil` | Busca por seleção campeã |
+| GET    | `/copas/1`           | Busca por ID             |
 
-## Listar todas as Copas
+## ⚙️ Como executar o projeto
 
-```http
-GET /copas
-```
-
----
-
-## Buscar por Ano
-
-```http
-GET /copas?ano=2002
-```
-
----
-
-## Buscar por Campeão
-
-```http
-GET /copas?time=Brasil
-```
-
----
-
-## Buscar por ID
-
-```http
-GET /copas/1
-```
-
----
-
-# ⚙ Como executar o projeto
-
-## 1️⃣ Clone o repositório
+### 1. Clone o repositório
 
 ```bash
 git clone https://github.com/maycon-douglasd/campeoes-copa-do-mundo.git
 ```
 
----
-
-## 2️⃣ Entre na pasta do projeto
+### 2. Acesse a pasta do projeto
 
 ```bash
 cd campeoes-copa-do-mundo
 ```
 
----
-
-## 3️⃣ Backend
+### 3. Configure o Backend
 
 ```bash
 cd copadomundo-api
-
 npm install
-
-npm start
 ```
 
-O servidor será iniciado em:
-
-```
-http://localhost:9000
-```
-
----
-
-## 4️⃣ Frontend
-
-Abra a pasta:
-
-```
-copadomundo-front
-```
-
-Depois execute utilizando a extensão **Live Server** do VS Code.
-
----
-
-# 🗄 Banco de Dados
-
-O projeto utiliza PostgreSQL hospedado no Supabase.
-
-A conexão é realizada através da variável de ambiente:
+Configure a variável de ambiente `DATABASE_URL` com a string de conexão do PostgreSQL:
 
 ```env
 DATABASE_URL=sua_string_de_conexao
 ```
 
----
+Inicie o servidor:
 
-# 📚 Conceitos Praticados
+```bash
+npm start
+```
 
-Durante o desenvolvimento deste projeto foram aplicados conhecimentos em:
+O backend será iniciado em:
 
-- HTML semântico
-- CSS Responsivo
-- Flexbox
+```text
+http://localhost:9000
+```
+
+### 4. Execute o Frontend
+
+Acesse a pasta `copadomundo-front` e abra o arquivo `index.html` utilizando a extensão Live Server do VS Code.
+
+## 🗄️ Banco de dados
+
+O projeto utiliza PostgreSQL hospedado no Supabase.
+
+A conexão com o banco de dados é realizada por meio da variável de ambiente `DATABASE_URL`, mantendo as credenciais fora do código-fonte.
+
+## 📚 Conhecimentos aplicados
+
+- Desenvolvimento de interfaces com HTML e CSS
+- Layout responsivo com Flexbox
 - JavaScript ES6
-- Fetch API
-- Async / Await
-- Node.js
-- Express
-- Middleware
-- PostgreSQL
+- Consumo de APIs com Fetch API
+- Programação assíncrona com Async/Await
+- Desenvolvimento de API REST
+- Node.js e Express
+- Middlewares
+- Integração com PostgreSQL
 - Supabase
-- Deploy de APIs
-- Deploy Front-end
-- Consumo de APIs REST
-- Organização de projetos Full Stack
-- Versionamento com Git
-- GitHub
+- Organização de aplicação Full Stack
+- Deploy de frontend e backend
+- Versionamento com Git e GitHub
 
----
+## 🔮 Melhorias futuras
 
-# 📈 Melhorias Futuras
-
-- Login de usuários
+- Autenticação de usuários
 - Histórico de pesquisas
 - Estatísticas das seleções
 - Filtro por continente
-- Dark Mode
+- Modo escuro (Dark Mode)
 - Testes automatizados
 - Docker
 - CI/CD
 
----
+## 👨‍💻 Autor
 
-# 👨‍💻 Autor
+**Maycon Douglas Duarte de Sena**
 
-## Maycon Douglas Duarte de Sena
+Desenvolvedor Mobile Júnior | React Native | Expo | TypeScript | JavaScript | Firebase | APIs REST
 
-Desenvolvedor Front-end & Mobile | React Native | React.js | TypeScript | JavaScript | Node.js | APIs REST | MySQL |UI Responsiva
-
-### GitHub
-
-https://github.com/maycon-douglasd
-
-### LinkedIn
-
-https://www.linkedin.com/in/maycon-douglasds/
+- **GitHub:** [https://github.com/maycon-douglasd](https://github.com/maycon-douglasd)
+- **LinkedIn:** [https://www.linkedin.com/in/maycon-douglasds/](https://www.linkedin.com/in/maycon-douglasds/)
 
 ---
-
-# ⭐ Gostou do projeto?
-
-Se este projeto foi útil para você, deixe uma ⭐ no repositório.
-
-Isso ajuda bastante a divulgar o projeto e incentiva novos desenvolvimentos.
